@@ -9,7 +9,7 @@ const NAME_PREFIX: [u8; 20] = [
     0x48, 0x89, 0x5c, 0x24, 0x20, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56, 0x41, 0x57,
     0x48, 0x8d, 0xac, 0x24,
 ];
-type GenerateName = unsafe extern "system" fn(usize, u64, u64, *mut u8, bool);
+type GenerateName = unsafe extern "system" fn(usize, u64, u64, *mut u8, *mut u8);
 
 pub struct Context {
     name_context: usize,
@@ -63,7 +63,8 @@ impl Context {
                 species_seed,
                 genus_seed,
                 buffer.as_mut_ptr(),
-                false,
+                // The game accepts a null pointer when the secondary name is unused.
+                std::ptr::null_mut(),
             )
         };
         let length = buffer
