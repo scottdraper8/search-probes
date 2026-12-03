@@ -1,5 +1,5 @@
-pub const GAME_VERSION: &str = "7.15.1 (Holiday Expeditions 2026)";
-pub const STEAM_BUILD: u64 = 26_924_890;
-pub const EXECUTABLE_BYTES: u64 = 89_563_720;
+pub const GAME_VERSION: &str = "7.16";
+pub const STEAM_BUILD: u64 = 27_085_133;
+pub const EXECUTABLE_BYTES: u64 = 89_581_640;
 pub const EXECUTABLE_SHA256: &str =
-    "966bad4d8a665dd65a593c5e55f0a8e8b5029ffaae176f016c4b283a46630075";
+    "6b656b4f213c0f310e5a5b89f684829913f21812b67cae8aa846c480d0f12521";

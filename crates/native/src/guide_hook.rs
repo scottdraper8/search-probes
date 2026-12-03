@@ -12,6 +12,7 @@ static ORIGINAL: AtomicUsize = AtomicUsize::new(0);
 static HOOK: Mutex<Option<ResidentHook>> = Mutex::new(None);
 static PENDING: Mutex<Option<Request>> = Mutex::new(None);
 static OVERFLOW: AtomicBool = AtomicBool::new(false);
+pub(crate) const START_MISSION_RVA: usize = 0x9d34a0;
 const PREFIX: [u8; 26] = [
     0x48, 0x89, 0x5c, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x55, 0x57, 0x41, 0x56, 0x48, 0x8d,
     0x6c, 0x24, 0xc1, 0x48, 0x81, 0xec, 0x00, 0x01, 0x00, 0x00,
@@ -245,7 +246,11 @@ pub unsafe fn enable(base: usize) -> Result<(), HookError> {
     let mut state = HOOK.lock().map_err(|_| HookError::StatePoisoned)?;
     if state.is_none() {
         let hook = unsafe {
-            ResidentHook::prepare(base + 0x9cff30, detour as *const () as usize, &PREFIX)
+            ResidentHook::prepare(
+                base + START_MISSION_RVA,
+                detour as *const () as usize,
+                &PREFIX,
+            )
         }?;
         ORIGINAL.store(hook.trampoline(), Ordering::Release);
         *state = Some(hook);

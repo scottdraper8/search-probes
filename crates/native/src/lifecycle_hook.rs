@@ -159,18 +159,28 @@ pub unsafe fn enable(base: usize) -> Result<(), HookError> {
     let mut state = HOOK.lock().map_err(|_| HookError::StatePoisoned)?;
     if state.is_none() {
         let hook = unsafe {
-            ResidentHook::prepare(base + 0x2c57670, detour as *const () as usize, &PREFIX)
+            ResidentHook::prepare(base + 0x2c5b690, detour as *const () as usize, &PREFIX)
         }?;
         ORIGINAL.store(hook.trampoline(), Ordering::Release);
-        APPLICATION.store(base + 0x6f71730, Ordering::Release);
-        STATE.store(application_state(base + 0x6f71730) as u8, Ordering::Release);
+        APPLICATION.store(base + 0x6f76920, Ordering::Release);
+        STATE.store(application_state(base + 0x6f76920) as u8, Ordering::Release);
         *state = Some(hook);
     }
-    if APPLICATION.load(Ordering::Acquire) != base + 0x6f71730 {
+    if APPLICATION.load(Ordering::Acquire) != base + 0x6f76920 {
         return Err(HookError::PrefixChanged);
     }
     if let Some(hook) = state.as_mut() {
         unsafe { hook.set_enabled(true) }?;
+    }
+    Ok(())
+}
+
+/// # Safety
+/// Stop all search dispatch before disabling lifecycle observation.
+pub unsafe fn disable() -> Result<(), HookError> {
+    let mut state = HOOK.lock().map_err(|_| HookError::StatePoisoned)?;
+    if let Some(hook) = state.as_mut() {
+        unsafe { hook.set_enabled(false) }?;
     }
     Ok(())
 }
@@ -220,14 +230,4 @@ mod tests {
             ApplicationState::Loading
         );
     }
-}
-
-/// # Safety
-/// Stop all search dispatch before disabling lifecycle observation.
-pub unsafe fn disable() -> Result<(), HookError> {
-    let mut state = HOOK.lock().map_err(|_| HookError::StatePoisoned)?;
-    if let Some(hook) = state.as_mut() {
-        unsafe { hook.set_enabled(false) }?;
-    }
-    Ok(())
 }

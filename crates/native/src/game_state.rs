@@ -45,8 +45,8 @@ impl Snapshot {
             return Err("gameplay resources are loading");
         }
         let base = image.base();
-        let application = platform::pointer(base + 0x6f71768)?;
-        let root = platform::pointer(application + 0x72b6b0)?;
+        let application = platform::pointer(base + 0x6f76958)?;
+        let root = platform::pointer(application + 0x72b6c0)?;
         let raw = platform::read::<24>(application + 0xc1e0)?;
         let components: [i32; 6] = std::array::from_fn(|index| {
             i32::from_le_bytes(
@@ -93,7 +93,7 @@ impl Snapshot {
         {
             return Err("solar generator resources are not ready");
         }
-        let object_cache = platform::u32_at(base + 0x756f148)?;
+        let object_cache = platform::u32_at(base + 0x7576758)?;
         if object_cache == 0 || object_cache == u32::MAX {
             return Err("object resources are not ready");
         }
@@ -101,7 +101,7 @@ impl Snapshot {
             transition,
             application,
             root,
-            language: platform::u32_at(base + 0x6ef8208)?,
+            language: platform::u32_at(base + 0x6efd3f8)?,
             difficulty,
             object_cache,
             solar_resources,
