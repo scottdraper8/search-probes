@@ -2,7 +2,7 @@ use crate::platform;
 use std::time::{Duration, Instant};
 
 // Exact-build cGcDebugOptions global and libMBIN field offsets.
-const DEBUG_OPTIONS_RVA: usize = 0x0534_A240;
+const DEBUG_OPTIONS_RVA: usize = 0x0535_48D0;
 const ALLOW_PAUSE_OFFSET: usize = 0x224B;
 const ALWAYS_HAVE_FOCUS_OFFSET: usize = 0x2256;
 
